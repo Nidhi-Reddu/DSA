@@ -1,0 +1,21 @@
+https://leetcode.com/problems/kth-missing-positive-number/description/
+Time Complexity: O(n+k), where n is the array size.
+Space Complexity: O(1)
+
+class Solution {
+public:
+    int findKthPositive(vector<int>& arr, int k) {
+        int i = 0, j = 1;
+        int num = 0;
+        while(k != 0 && i < arr.size()){
+            if(arr[i] != j){
+                num = j;
+                k--; j++;
+            } else{
+                i++; j++;
+            }
+        }
+        if(k!=0)    return j+k-1;
+        return num;
+    }
+};
